@@ -1,0 +1,2 @@
+
+function getParam(name){return new URLSearchParams(location.search).get(name);}async function loadPage(){const p=parseInt(getParam('p')||'1',10);const conf=PAGES[Math.max(1,Math.min(PAGES.length,p))-1];document.getElementById('pageTitle').textContent=conf.title;document.getElementById('gradient').classList.add(conf.gradientClass);document.getElementById('sheetFrame').src=conf.iframeUrl;}if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',loadPage);}else{loadPage();}
